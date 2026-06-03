@@ -37,6 +37,7 @@ pub mod tag {
     pub struct Date;
     pub struct Time;
     pub struct DateTime;
+    pub struct Jsonb;
 }
 
 /// Asserts that a Rust field type can be stored as the given storage tag.
@@ -97,6 +98,8 @@ impl CompatibleWith<tag::VarChar> for rust_decimal::Decimal {}
 impl CompatibleWith<tag::Text> for bigdecimal::BigDecimal {}
 #[cfg(feature = "bigdecimal")]
 impl CompatibleWith<tag::VarChar> for bigdecimal::BigDecimal {}
+
+impl CompatibleWith<tag::Jsonb> for serde_json::Value {}
 
 #[cfg(feature = "jiff")]
 mod jiff_impls {

@@ -214,6 +214,7 @@ pub(super) fn hash_value<H: Hasher>(v: &Value, state: &mut H) {
         Value::Time(x) => x.hash(state),
         #[cfg(feature = "jiff")]
         Value::DateTime(x) => x.hash(state),
+        Value::Jsonb(x) => x.hash(state),
     }
 }
 

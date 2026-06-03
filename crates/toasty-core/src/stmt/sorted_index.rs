@@ -250,5 +250,6 @@ fn variant_index(v: &Value) -> u8 {
         Value::Time(_) => 23,
         #[cfg(feature = "jiff")]
         Value::DateTime(_) => 24,
+        Value::Jsonb(_) => 25,
     }
 }

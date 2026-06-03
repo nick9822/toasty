@@ -30,7 +30,7 @@ impl ModelAttr {
                         Err(e) => errs.push(e),
                     }
                 }
-            } else if attr.path().is_ident("index") {
+            } else if attr.path().is_ident("index") || attr.path().is_ident("unique") {
                 match KeyAttr::from_ast(attr, names) {
                     Ok(index_attr) => self.indices.push(index_attr),
                     Err(e) => errs.push(e),

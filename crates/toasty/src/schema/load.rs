@@ -332,3 +332,23 @@ impl Load for bigdecimal::BigDecimal {
         Ok(())
     }
 }
+
+impl Load for serde_json::Value {
+    type Output = Self;
+
+    fn ty() -> stmt::Type {
+        stmt::Type::Jsonb
+    }
+
+    fn load(value: stmt::Value) -> Result<Self::Output, Error> {
+        match value {
+            stmt::Value::Jsonb(v) => Ok(v),
+            _ => Err(Error::type_conversion(value, "serde_json::Value")),
+        }
+    }
+
+    fn reload(target: &mut Self, value: stmt::Value) -> Result<(), Error> {
+        *target = Self::load(value)?;
+        Ok(())
+    }
+}

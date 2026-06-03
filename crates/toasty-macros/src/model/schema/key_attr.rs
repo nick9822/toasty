@@ -3,6 +3,7 @@ pub(crate) struct KeyAttr {
     pub(crate) partition: Vec<syn::Ident>,
     pub(crate) local: Vec<syn::Ident>,
     pub(crate) name: Option<String>,
+    pub(crate) unique: bool,
 }
 
 impl KeyAttr {
@@ -12,6 +13,11 @@ impl KeyAttr {
         let mut simple_fields = vec![];
         let mut name: Option<String> = None;
         let mut has_named = false;
+        let mut unique = false;
+
+        if attr.path().is_ident("unique") {
+            unique = true;
+        }
 
         attr.parse_nested_meta(|meta| {
             // `name = "..."` — explicit override for the generated index name.
@@ -137,6 +143,7 @@ impl KeyAttr {
             partition,
             local,
             name,
+            unique,
         })
     }
 }

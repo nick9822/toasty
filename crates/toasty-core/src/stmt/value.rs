@@ -121,6 +121,9 @@ pub enum Value {
     /// See [`jiff::civil::DateTime`].
     #[cfg(feature = "jiff")]
     DateTime(jiff::civil::DateTime),
+
+    /// A representation of JSON
+    Jsonb(serde_json::Value),
 }
 
 impl Value {
@@ -311,6 +314,7 @@ impl Value {
             Value::Time(_) => *ty == Type::Time,
             #[cfg(feature = "jiff")]
             Value::DateTime(_) => *ty == Type::DateTime,
+            Value::Jsonb(_) => *ty == Type::Jsonb,
         }
     }
 
@@ -365,6 +369,7 @@ impl Value {
             Value::Time(_) => Type::Time,
             #[cfg(feature = "jiff")]
             Value::DateTime(_) => Type::DateTime,
+            Value::Jsonb(_) => Type::Jsonb,
         }
     }
 
@@ -619,6 +624,23 @@ impl TryFrom<Value> for bigdecimal::BigDecimal {
                 value,
                 "bigdecimal::BigDecimal",
             )),
+        }
+    }
+}
+
+impl From<serde_json::Value> for Value {
+    fn from(value: serde_json::Value) -> Self {
+        Self::Jsonb(value)
+    }
+}
+
+impl TryFrom<Value> for serde_json::Value {
+    type Error = crate::Error;
+
+    fn try_from(value: Value) -> Result<Self, Self::Error> {
+        match value {
+            Value::Jsonb(v) => Ok(v),
+            _ => Err(crate::Error::type_conversion(value, "serde_json::Value")),
         }
     }
 }

@@ -141,6 +141,7 @@ mod kw {
     syn::custom_keyword!(date);
     syn::custom_keyword!(time);
     syn::custom_keyword!(datetime);
+    syn::custom_keyword!(jsonb);
 }
 
 #[derive(Debug)]
@@ -163,6 +164,7 @@ pub enum ColumnType {
     /// snake_case.
     Enum(Option<String>),
     Custom(syn::LitStr),
+    Jsonb,
 }
 
 impl ColumnType {
@@ -245,6 +247,7 @@ impl syn::parse::Parse for ColumnType {
         peek_ident!(date, Date);
         peek_ident_paren_int!(time, Time);
         peek_ident_paren_int!(datetime, DateTime);
+        peek_ident!(jsonb, Jsonb);
 
         // `enum` or `enum("custom_type_name")`
         if lookahead.peek(syn::Token![enum]) {
@@ -301,6 +304,7 @@ impl ColumnType {
             Self::Date => quote! { #tag::Date },
             Self::Time(_) => quote! { #tag::Time },
             Self::DateTime(_) => quote! { #tag::DateTime },
+            Self::Jsonb => quote! { #tag::Jsonb },
             // No compile-time check for non-standard widths or escape hatches.
             Self::Integer(_)
             | Self::UnsignedInteger(_)
@@ -349,6 +353,7 @@ impl ColumnType {
                 )
             }
             Self::Custom(custom) => quote! { #toasty::core::schema::db::Type::Custom(#custom) },
+            Self::Jsonb => quote! { #toasty::core::schema::db::Type::Jsonb },
         }
     }
 }

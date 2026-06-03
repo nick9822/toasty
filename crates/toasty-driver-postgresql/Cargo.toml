@@ -40,7 +40,7 @@ lru.workspace = true
 tracing.workspace = true
 percent-encoding.workspace = true
 postgres-protocol.workspace = true
-postgres-types.workspace = true
+postgres-types = { workspace = true, features = ["with-serde_json-1"] }
 fallible-iterator.workspace = true
 tokio.workspace = true
 tokio-postgres.workspace = true
@@ -53,6 +53,7 @@ x509-cert = { workspace = true, optional = true }
 rustls-platform-verifier = { workspace = true, optional = true }
 rustls-pemfile = { workspace = true, optional = true }
 rustls-webpki = { workspace = true, optional = true }
+serde_json = { workspace = true }
 
 [lints]
 workspace = true

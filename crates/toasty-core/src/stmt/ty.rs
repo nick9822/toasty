@@ -183,6 +183,9 @@ pub enum Type {
     /// `Record`). A value is compatible with a union if it satisfies any of the
     /// member types.
     Union(TypeUnion),
+
+    /// A representation of JSON
+    Jsonb,
 }
 
 impl Type {
@@ -394,6 +397,7 @@ impl Type {
             }
             (Value::F32(v), Self::F64) => Value::F64(v as f64),
             (Value::F64(v), Self::F64) => Value::F64(v),
+            (Value::Jsonb(v), Self::Jsonb) => Value::Jsonb(v),
             (value, _) => todo!("value={value:#?}; ty={self:#?}"),
         })
     }
@@ -487,6 +491,8 @@ impl Type {
 
             // Union assignable to concrete type if every member is assignable
             (Type::Union(union), other) => union.iter().all(|member| member.is_subtype_of(other)),
+
+            (Type::Jsonb, Type::Jsonb) => true,
 
             // Different type variants are not assignable
             _ => false,

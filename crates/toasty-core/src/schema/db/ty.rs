@@ -116,6 +116,9 @@ pub enum Type {
 
     /// User-specified unrecognized type
     Custom(String),
+
+    /// A representation of JSON
+    Jsonb,
 }
 
 impl Type {
@@ -161,6 +164,7 @@ impl Type {
                 #[cfg(feature = "jiff")]
                 stmt::Type::DateTime => Ok(db.default_datetime_type.clone()),
                 stmt::Type::List(elem) => Ok(Type::List(Box::new(Self::from_app(elem, None, db)?))),
+                stmt::Type::Jsonb => Ok(Type::Jsonb),
                 _ => Err(crate::Error::unsupported_feature(format!(
                     "type {:?} is not supported by this database",
                     ty

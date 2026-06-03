@@ -140,6 +140,11 @@ impl ToSql for &db::Type {
                 Flavor::Sqlite => fmt!(cx, f, "TEXT"),
             },
             db::Type::Custom(custom) => fmt!(cx, f, custom.as_str()),
+            db::Type::Jsonb => match f.serializer.flavor {
+                Flavor::Postgresql => fmt!(cx, f, "jsonb"),
+                Flavor::Mysql => todo!("MySQL does not support jsonb column"),
+                Flavor::Sqlite => todo!("SQLite does not support jsonb column"),
+            },
         }
     }
 }

@@ -253,6 +253,18 @@ impl IntoExpr<Self> for bigdecimal::BigDecimal {
 #[cfg(feature = "bigdecimal")]
 impl_assign_via_expr!(bigdecimal::BigDecimal => bigdecimal::BigDecimal);
 
+impl IntoExpr<Self> for serde_json::Value {
+    fn into_expr(self) -> Expr<Self> {
+        Expr::from_value(self.into())
+    }
+
+    fn by_ref(&self) -> Expr<Self> {
+        Expr::from_value(self.clone().into())
+    }
+}
+
+impl_assign_via_expr!(serde_json::Value => serde_json::Value);
+
 impl<T, U, const N: usize> IntoExpr<List<T>> for [U; N]
 where
     U: IntoExpr<T>,

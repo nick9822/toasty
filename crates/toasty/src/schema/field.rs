@@ -262,6 +262,8 @@ impl Scalar for rust_decimal::Decimal {}
 #[cfg(feature = "bigdecimal")]
 impl Scalar for bigdecimal::BigDecimal {}
 
+impl Scalar for serde_json::Value {}
+
 impl<T: Field> Field for Option<T> {
     type ExprTarget = Self;
     type Path<Origin> = stmt::Path<Origin, Self>;
@@ -401,3 +403,5 @@ impl_field_primitive!(rust_decimal::Decimal);
 
 #[cfg(feature = "bigdecimal")]
 impl_field_primitive!(bigdecimal::BigDecimal);
+
+impl_field_primitive!(serde_json::Value);

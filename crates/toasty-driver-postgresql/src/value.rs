@@ -154,6 +154,8 @@ impl Value {
             {
                 panic!("NUMERIC requires rust_decimal feature to be enabled")
             }
+        } else if column.type_() == &Type::JSONB {
+            stmt::Value::Jsonb(get_or_return_null!(serde_json::Value))
         } else if matches!(column.type_().kind(), Kind::Enum(_)) {
             // Native database enum types (CREATE TYPE ... AS ENUM) are read as strings.
             // We use EnumString instead of String because String::FromSql::accepts()
